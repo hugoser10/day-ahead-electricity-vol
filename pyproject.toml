@@ -1,0 +1,29 @@
+[project]
+name = "day-ahead-electricity-vol"
+version = "0.1.0"
+description = "Predicting the volatility of French day-ahead electricity prices with machine learning"
+readme = "README.md"
+authors = [
+    { name = "Hugo Sericola", email = "hugo.sericola@dauphine.eu" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "entsoe-py>=1.0.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "python-dotenv>=1.2.4",
+    "scikit-learn>=1.9.1",
+    "seaborn>=0.13.2",
+    "xgboost>=3.4.1",
+]
+
+[tool.uv]
+# Notebook project, not an installable package
+package = false
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+]
