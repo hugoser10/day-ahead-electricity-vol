@@ -232,3 +232,6 @@ __marimo__/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+
+# raw data files
+data/raw
