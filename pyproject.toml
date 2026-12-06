@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "entsoe-py>=1.0.0",
+    "holidays>=0.110",
     "matplotlib==3.10.0",
     "numpy==2.4.6",
     "pandas==2.2.3",

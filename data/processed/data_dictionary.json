@@ -1,0 +1,271 @@
+{
+  "dataset": {
+    "file": "data_final.csv",
+    "index": "datetime",
+    "timezone": "Europe/Paris",
+    "frequency": "hourly",
+    "start": "2015-01-01",
+    "end": "2024-12-31",
+    "rows": 87672,
+    "generated": "2026-12-06"
+  },
+  "sources": {
+    "ENTSO-E Transparency Platform": {
+      "url": "https://transparency.entsoe.eu",
+      "licence": "ENTSO-E Transparency Platform terms of use: TSO data released under an open data policy since 2019, reuse with attribution"
+    },
+    "renewables.ninja": {
+      "url": "https://www.renewables.ninja",
+      "licence": "CC BY-NC 4.0: non-commercial use, with attribution"
+    },
+    "Investing.com": {
+      "url": "https://www.investing.com/commodities/dutch-ttf-gas-c1-futures-historical-data",
+      "licence": "No licence: Investing.com terms forbid using, storing or redistributing the data without permission"
+    }
+  },
+  "columns": {
+    "price_da": {
+      "description": "Day-ahead electricity price of the France bidding zone, set by the European day-ahead market coupling (SDAC)",
+      "unit": "EUR/MWh",
+      "start": "2015-01-05",
+      "end": "2024-12-31",
+      "source_frequency": "hourly",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Prices of day D are set by the auction on D-1 at 12:00 CET and published shortly after: target of the project; prices up to day D-1 are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Day-ahead Prices [12.1.D], bidding zone FR",
+      "licence": "Provided by the power exchanges, not by the TSOs: not covered by the ENTSO-E open data policy, reuse may require the exchanges' permission"
+    },
+    "load_actual": {
+      "description": "Actual total load in France: electricity consumption including network losses, excluding pumped storage consumption",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Total Load [6.1.A], bidding zone FR"
+    },
+    "load_fc": {
+      "description": "Day-ahead forecast of the total load in France",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Forecast for day D, published on D-1 at the latest 2 h before the gate closure of the day-ahead auction (Reg. (EU) 543/2013)",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Day-ahead Total Load Forecast [6.1.B], bidding zone FR"
+    },
+    "solar_fc": {
+      "description": "Day-ahead forecast of solar generation in France",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Forecast for day D, published on D-1 at the latest at 18:00 CET (Reg. (EU) 543/2013): may be published after the 12:00 auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Generation Forecasts for Wind and Solar [14.1.D], day-ahead, Solar, FR"
+    },
+    "wind_onshore_fc": {
+      "description": "Day-ahead forecast of onshore wind generation in France",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Forecast for day D, published on D-1 at the latest at 18:00 CET (Reg. (EU) 543/2013): may be published after the 12:00 auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Generation Forecasts for Wind and Solar [14.1.D], day-ahead, Wind Onshore, FR"
+    },
+    "generation_fc": {
+      "description": "Day-ahead forecast of the total scheduled generation in France",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Forecast for day D, published on D-1 at the latest at 18:00 CET (Reg. (EU) 543/2013): may be published after the 12:00 auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Generation Forecast - Day ahead [14.1.C], FR"
+    },
+    "gen_nuclear": {
+      "description": "Actual generation of the production type 'Nuclear' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Nuclear - Actual Aggregated"
+    },
+    "gen_gas": {
+      "description": "Actual generation of the production type 'Fossil Gas' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Fossil Gas - Actual Aggregated"
+    },
+    "gen_coal": {
+      "description": "Actual generation of the production type 'Fossil Hard coal' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-30",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Fossil Hard coal - Actual Aggregated"
+    },
+    "gen_oil": {
+      "description": "Actual generation of the production type 'Fossil Oil' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Fossil Oil - Actual Aggregated"
+    },
+    "gen_biomass": {
+      "description": "Actual generation of the production type 'Biomass' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Biomass - Actual Aggregated"
+    },
+    "gen_waste": {
+      "description": "Actual generation of the production type 'Waste' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Waste - Actual Aggregated"
+    },
+    "gen_hydro_ror": {
+      "description": "Actual generation of the production type 'Hydro Run-of-river and pondage' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Hydro Run-of-river and pondage - Actual Aggregated"
+    },
+    "gen_hydro_reservoir": {
+      "description": "Actual generation of the production type 'Hydro Water Reservoir' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Hydro Water Reservoir - Actual Aggregated"
+    },
+    "gen_hydro_pumped": {
+      "description": "Actual generation of the production type 'Hydro Pumped Storage' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Hydro Pumped Storage - Actual Aggregated"
+    },
+    "gen_solar": {
+      "description": "Actual generation of the production type 'Solar' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Solar - Actual Aggregated"
+    },
+    "gen_wind_onshore": {
+      "description": "Actual generation of the production type 'Wind Onshore' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Wind Onshore - Actual Aggregated"
+    },
+    "cons_hydro_pumped": {
+      "description": "Actual consumption of the production type 'Hydro Pumped Storage' in France (ENTSO-E classification)",
+      "unit": "MW (hourly average)",
+      "start": "2015-02-10",
+      "end": "2024-12-31",
+      "source_frequency": "hourly; quarter-hourly on some periods of 2024",
+      "import_processing": "Hourly mean computed in UTC (only changes the quarter-hourly periods)",
+      "availability": "Realised value, published at the latest 1 h after real time (Reg. (EU) 543/2013): only past hours are known before the auction",
+      "source": "ENTSO-E Transparency Platform",
+      "source_series": "Actual Generation per Production Type [16.1.B&C], FR, Hydro Pumped Storage - Actual Consumption"
+    },
+    "temperature": {
+      "description": "Population-weighted average air temperature in France",
+      "unit": "°C",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly",
+      "import_processing": "None: already hourly and in Paris time, only aligned on the study period",
+      "availability": "Reanalysis of the observed weather, published weeks after the fact: only lagged values can be used",
+      "source": "renewables.ninja",
+      "source_series": "Country weather data, France, MERRA-2, population-weighted: temperature"
+    },
+    "irradiance": {
+      "description": "Solar irradiance at the surface, country-level average for France",
+      "unit": "W/m²",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly",
+      "import_processing": "None: already hourly and in Paris time, only aligned on the study period",
+      "availability": "Reanalysis of the observed weather, published weeks after the fact: only lagged values can be used",
+      "source": "renewables.ninja",
+      "source_series": "Country weather data, France, MERRA-2: irradiance"
+    },
+    "wind_speed": {
+      "description": "Wind speed, country-level average for France",
+      "unit": "m/s",
+      "start": "2015-01-01",
+      "end": "2024-12-31",
+      "source_frequency": "hourly",
+      "import_processing": "None: already hourly and in Paris time, only aligned on the study period",
+      "availability": "Reanalysis of the observed weather, published weeks after the fact: only lagged values can be used",
+      "source": "renewables.ninja",
+      "source_series": "Country weather data, France, MERRA-2: wind speed"
+    },
+    "gas_ttf": {
+      "description": "Closing price of the Dutch TTF natural gas front-month futures (ICE Endex), continuous series rolled to the next maturity at each expiry",
+      "unit": "EUR/MWh",
+      "start": "2017-10-23",
+      "end": "2024-12-31",
+      "source_frequency": "daily, trading days only (weekends, exchange holidays and some US holidays missing)",
+      "import_processing": "Price of day d assigned to every hour of day d (Paris time); hours of days without a price left missing",
+      "availability": "Closing price of trading day d (session ends at 18:00 CET): known after the day-ahead auction of day d",
+      "source": "Investing.com",
+      "source_series": "Dutch TTF Natural Gas Futures (TFAc1), historical data"
+    }
+  }
+}
