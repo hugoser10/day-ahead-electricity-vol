@@ -229,8 +229,8 @@
       "start": "2015-01-01",
       "end": "2024-12-31",
       "source_frequency": "hourly",
-      "import_processing": "None: already hourly and in Paris time, only aligned on the study period",
-      "availability": "Reanalysis of the observed weather, published weeks after the fact: only lagged values can be used",
+      "import_processing": "Raw timestamps (UTC, start of hour) converted to Europe/Paris (+1 h in winter, +2 h in summer), then aligned on the study period",
+      "availability": "MERRA-2 reanalysis, published about 3 weeks after the end of each month: in real time the latest value is 3 to 7 weeks old; with shorter lags, use only as a stand-in for a weather forecast",
       "source": "renewables.ninja",
       "source_series": "Country weather data, France, MERRA-2, population-weighted: temperature"
     },
@@ -240,8 +240,8 @@
       "start": "2015-01-01",
       "end": "2024-12-31",
       "source_frequency": "hourly",
-      "import_processing": "None: already hourly and in Paris time, only aligned on the study period",
-      "availability": "Reanalysis of the observed weather, published weeks after the fact: only lagged values can be used",
+      "import_processing": "Raw timestamps (UTC, start of hour) converted to Europe/Paris (+1 h in winter, +2 h in summer), then aligned on the study period",
+      "availability": "MERRA-2 reanalysis, published about 3 weeks after the end of each month: in real time the latest value is 3 to 7 weeks old; with shorter lags, use only as a stand-in for a weather forecast",
       "source": "renewables.ninja",
       "source_series": "Country weather data, France, MERRA-2: irradiance"
     },
@@ -251,8 +251,8 @@
       "start": "2015-01-01",
       "end": "2024-12-31",
       "source_frequency": "hourly",
-      "import_processing": "None: already hourly and in Paris time, only aligned on the study period",
-      "availability": "Reanalysis of the observed weather, published weeks after the fact: only lagged values can be used",
+      "import_processing": "Raw timestamps (UTC, start of hour) converted to Europe/Paris (+1 h in winter, +2 h in summer), then aligned on the study period",
+      "availability": "MERRA-2 reanalysis, published about 3 weeks after the end of each month: in real time the latest value is 3 to 7 weeks old; with shorter lags, use only as a stand-in for a weather forecast",
       "source": "renewables.ninja",
       "source_series": "Country weather data, France, MERRA-2: wind speed"
     },
@@ -263,7 +263,7 @@
       "end": "2024-12-31",
       "source_frequency": "daily, trading days only (weekends, exchange holidays and some US holidays missing)",
       "import_processing": "Price of day d assigned to every hour of day d (Paris time); hours of days without a price left missing",
-      "availability": "Closing price of trading day d (session ends at 18:00 CET): known after the day-ahead auction of day d",
+      "availability": "Closing price of trading day d (session ends at 18:00 CET): known after the auction held on day d (delivery d+1); for delivery day D the latest known close is D-2 (Friday for a Monday delivery)",
       "source": "Investing.com",
       "source_series": "Dutch TTF Natural Gas Futures (TFAc1), historical data"
     }
