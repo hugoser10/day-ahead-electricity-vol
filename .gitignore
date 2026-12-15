@@ -234,4 +234,7 @@ __marimo__/
 *.fdb_latexmk
 
 # raw data files
-data/raw.idea/
+data/raw
+
+#.idea
+.idea/
