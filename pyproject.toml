@@ -17,6 +17,7 @@ dependencies = [
     "scikit-learn==1.6.1",
     "seaborn==0.13.2",
     "statsmodels>=0.15.0",
+    "torch>=2.16.0",
     "xgboost==3.4.1",
 ]
 
