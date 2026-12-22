@@ -233,8 +233,12 @@ __marimo__/
 *.fls
 *.fdb_latexmk
 
-# raw data files
-data/raw
+# raw data files downloaded from ENTSO-E by data/data_importation.ipynb
+# (files exported manually from Investing.com and renewables.ninja are tracked)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/investing/
+!data/raw/renewables_ninja/
 
 #.idea
 .idea/

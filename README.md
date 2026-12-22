@@ -1,8 +1,6 @@
 # Predicting the volatility of French day-ahead electricity prices
 
-Applied Statistical Learning project (ENSAE).
-
-The day-ahead auction, held every day at 12:00, sets the hourly electricity prices of the next day. We predict how much these prices vary within a day, using machine learning models and only the information assumed to be available before the auction.
+On the French electricity market, the day-ahead auction, held every day at 12:00, sets the hourly electricity prices of the next day. We predict how much these prices vary within a day, using machine learning models and only the information assumed to be available before the auction.
 
 **Target**: the log of the intraday volatility, i.e. the standard deviation of the hourly prices of delivery day *D*.
 
@@ -30,23 +28,14 @@ Gas prices only start in October 2017, so the final daily dataset runs from Nove
 3. **Exploratory analysis**, on the training set.
 4. **Models**: an interpretable model, an ensemble model and a neural network, compared with simple benchmarks.
 
-## Status
-
-- [x] Data collection and documentation
-- [x] Missing values, target, features and lags
-- [ ] Outliers and leakage test
-- [ ] Train / validation / test split, exploratory analysis and feature selection
-- [ ] Benchmarks, models and results
-- [ ] Report
-
 ## Structure
 
 ```
-main.ipynb                    main deliverable: cleaning, features, models, results
+main.ipynb                    data management, feature engineering, models, results, interpretations
 data/data_importation.ipynb   downloads the data and builds data_final.csv
-data/raw/                     raw files (mostly not versioned)
-data/processed/               data_final.csv, its data dictionary and intermediate files
-report/                       final report (PDF, max 6 pages)
+data/raw/                     raw data files (ENTSO-E downloads are not tracked)
+data/processed/               data_final.csv, its data dictionary and intermediate data files
+report/                       final report
 ```
 
 ## Getting started
@@ -60,7 +49,4 @@ uv run jupyter lab      # or select .venv/bin/python as kernel in VS Code
 
 Then run `main.ipynb`. It needs no API key and is designed to run on Google Colab too: without a local copy, the dataset is loaded from GitHub.
 
-To rebuild the dataset with `data/data_importation.ipynb` (not needed for `main.ipynb`):
-
-1. run `cp .env.example .env` and add your ENTSO-E API key;
-2. place the TTF price history, exported manually from Investing.com, in `data/raw/investing/`.
+To rebuild the dataset with `data/data_importation.ipynb` (not needed for `main.ipynb`), run `cp .env.example .env` and add your ENTSO-E API key. The notebook downloads the ENTSO-E data itself. The gas prices and the weather data were exported manually from Investing.com and renewables.ninja: these files are included in `data/raw/investing/` and `data/raw/renewables_ninja/`.
