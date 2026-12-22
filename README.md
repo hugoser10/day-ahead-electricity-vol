@@ -20,13 +20,16 @@ Gas prices only start in October 2017, so the final daily dataset runs from Nove
 
 `main.ipynb` contains the whole analysis, from the raw hourly dataset to the results:
 
-1. **Cleaning**: missing values are treated series by series.
-2. **Target and features**: hourly data is aggregated by day, then lagged according to what is known before the auction.
+1. **Data management**: missing values and outliers are treated series by series.
+2. **Target and features**: hourly data is aggregated by day (calculating multiple statistics), then lagged according to what is known before the auction.
+   - Load forecasts: *D*
    - Prices and past volatility: *D-1* at the latest
+   - Solar, wind, and total generation forecasts: *D-1*
    - Realised load and generation, gas price: *D-2*
-   - Day-ahead forecasts and weather: day *D*. The observed weather stands in for a weather forecast.
+   - Weather (reanalysis data used as a proxy of observed weather): *D-2*
 3. **Exploratory analysis**, on the training set.
 4. **Models**: an interpretable model, an ensemble model and a neural network, compared with simple benchmarks.
+5. **Results**: performances of each model are compared on the test set
 
 ## Structure
 
